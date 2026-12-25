@@ -1,14 +1,14 @@
 [
   {
     "id": 1,
-    "question": "Wat is de hoofdstad van Australië?",
-    "answers": ["Sydney", "Canberra", "Melbourne", "Perth"],
+    "question": "In welke Europese stad kun je met de tram naar de wijk Belém om de beroemde roomgebakjes te proeven?",
+    "answers": ["Barcelona", "Lissabon", "Napels", "Porto"],
     "correctAnswerIndex": 1
   },
   {
     "id": 2,
-    "question": "Wie las in De Fabeltjeskrant het nieuws uit het Grote Dierenbos voor?",
-    "answers": ["Juffrouw Ooievaar", "Borb de Wolf", "Lowieke de Vos", "Meneer de Uil"],
+    "question": "Wie speelde de Rotterdamse buschauffeur Jaap Kooiman in de tv-serie Toen was geluk heel gewoon?",
+    "answers": ["Kees van Kooten", "André van Duin", "Herman Finkers", "Gerard Cox"],
     "correctAnswerIndex": 3
   },
   {
@@ -31,8 +31,8 @@
   },
   {
     "id": 6,
-    "question": "Hoeveel armen heeft een typisch stervormig sneeuwkristal?",
-    "answers": ["Drie", "Vier", "Vijf", "Zes"],
+    "question": "Naar welke stad vliegt de familie van Kevin in de eerste Home Alone zonder hem mee te nemen?",
+    "answers": ["Londen", "New York", "Rome", "Parijs"],
     "correctAnswerIndex": 3
   },
   {
@@ -297,6 +297,126 @@
     "id": 50,
     "question": "Op welke radiozender hoor je tussen kerst en oud en nieuw de Top 2000?",
     "answers": ["NPO Radio 1", "NPO Radio 2", "Radio 538", "Qmusic"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 51,
+    "question": "Welke gitarist van The Rolling Stones speelde de vader van Jack Sparrow in de Pirates of the Caribbean-films?",
+    "answers": ["Ronnie Wood", "Brian Jones", "Keith Richards", "Mick Taylor"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 52,
+    "question": "Welk voorwerp zat op de originele lp-hoes van Sticky Fingers van The Rolling Stones en kon je echt openmaken?",
+    "answers": ["Een rits", "Een hangslot", "Een envelop", "Een gespklem"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 53,
+    "question": "In welke Nederlandse badplaats liep het eerste Nederlandse optreden van The Rolling Stones in 1964 uit op een chaos?",
+    "answers": ["Zandvoort", "Noordwijk", "Bergen aan Zee", "Scheveningen"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 54,
+    "question": "Welk instrument bespeelde Charlie Watts bijna zestig jaar bij The Rolling Stones?",
+    "answers": ["Basgitaar", "Drums", "Piano", "Saxofoon"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 55,
+    "question": "In welk nummer van The Rolling Stones hoor je aan het begin het London Bach Choir zingen?",
+    "answers": ["Sympathy for the Devil", "Angie", "You Can't Always Get What You Want", "Gimme Shelter"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 56,
+    "question": "Onder welke naam brachten Herman Brood en zijn band de hit Saturday Night uit?",
+    "answers": ["Herman Brood & His Wild Romance", "Herman Brood & The Scene", "Herman Brood & The Motions", "Herman Brood & The Outsiders"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 57,
+    "question": "In welke Nederlandse stad werd Herman Brood geboren?",
+    "answers": ["Groningen", "Amsterdam", "Arnhem", "Zwolle"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 58,
+    "question": "Welke Duitse zangeres speelde samen met Herman Brood en Lene Lovich in de film Cha Cha?",
+    "answers": ["Nena", "Nina Hagen", "Ute Lemper", "Sandra"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 59,
+    "question": "Welke acteur kroop voor de film Wild Romance uit 2006 in de huid van Herman Brood?",
+    "answers": ["Daniël Boissevain", "Barry Atsma", "Fedja van Huêt", "Thom Hoffman"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 60,
+    "question": "Met welke cover scoorde Herman Brood in 2001 na zijn overlijden een Nederlandse nummer 1-hit?",
+    "answers": ["Heroes", "Imagine", "My Way", "Hallelujah"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 61,
+    "question": "Welke acteur speelde Geralt van Rivia in de eerste drie seizoenen van de Netflix-serie The Witcher?",
+    "answers": ["Liam Hemsworth", "Henry Cavill", "Kit Harington", "Richard Madden"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 62,
+    "question": "Hoe noemt Geralt zijn paarden in de Engelstalige versie van The Witcher 3?",
+    "answers": ["Shadowfax", "Brego", "Vesemir", "Roach"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 63,
+    "question": "Voor welk kaartspel kun je in The Witcher 3 zelfs een toernooi spelen in de stad Novigrad?",
+    "answers": ["Gwent", "Hearthstone", "Pazaak", "Triple Triad"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 64,
+    "question": "Uit welk land komt Andrzej Sapkowski, de schrijver van de boeken waarop The Witcher is gebaseerd?",
+    "answers": ["Tsjechië", "Hongarije", "Polen", "Slowakije"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 65,
+    "question": "Welk teken gebruikt Geralt in The Witcher 3 om een beschermend schild om zich heen te vormen?",
+    "answers": ["Igni", "Quen", "Aard", "Axii"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 66,
+    "question": "Wat krijgt Harry Potter tijdens zijn eerste kerst op Zweinstein van een anonieme afzender?",
+    "answers": ["Een Vuurflits", "De Sluipwegwijzer", "Een gouden snaai", "Een onzichtbaarheidsmantel"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 67,
+    "question": "Welk dier staat op het wapen van de afdeling Huffelpuf in Harry Potter?",
+    "answers": ["Een otter", "Een bever", "Een das", "Een egel"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 68,
+    "question": "Met welk kledingstuk weet Harry Potter de huiself Dobby te bevrijden?",
+    "answers": ["Een sok", "Een handschoen", "Een sjaal", "Een muts"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 69,
+    "question": "Hoe heet de bank van de tovenaars in de Nederlandse vertaling van Harry Potter?",
+    "answers": ["Olivanders", "Klieder & Vlek", "Zonko's Fopmagazijn", "Goudgrijp"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 70,
+    "question": "Uit welk land komt de Hoornstaart waar Harry Potter tijdens het Toverschool Toernooi een gouden ei van moet stelen?",
+    "answers": ["China", "Hongarije", "Zweden", "Wales"],
     "correctAnswerIndex": 1
   }
 ]
