@@ -34,7 +34,7 @@ else if (Session.Round is { } round && Session.PlayerId is Guid playerId)
         {
             <p role="alert">@_storageWarning</p>
         }
-        <div class="page-heading">
+        <div class="page-heading game-heading">
             <div>
                 <p class="eyebrow">LOBBY @Session.Lobby?.Code</p>
                 <h1>Time to get quizzical</h1>
@@ -44,6 +44,11 @@ else if (Session.Round is { } round && Session.PlayerId is Guid playerId)
         </div>
         <div class="game-grid">
             <section class="card question-card" aria-label="Current question">
+                @if (answered)
+                {
+                    var reaction = round.WinnerId == playerId ? "success" : "fail";
+                    <img @key="clock.QuestionNumber" class="answer-reaction" src="@($"images/{reaction}.png")" alt="" />
+                }
                 <div class="question-top">
                     <span class="round-label">QUESTION @clock.QuestionNumber.ToString("00")</span>
                     <span class="timer" role="timer" aria-label="@($"{clock.SecondsLeft} seconds left")">00:@clock.SecondsLeft.ToString("00")</span>
@@ -55,7 +60,7 @@ else if (Session.Round is { } round && Session.PlayerId is Guid playerId)
                     }
                     else if (round.IsClosed)
                     {
-                        <strong>Time's up! No point this round.</strong>
+                        <strong>@(clock.SecondsLeft == 0 ? "Time's up!" : "Nobody got it right!") No point this round.</strong>
                     }
                     else if (delayed)
                     {

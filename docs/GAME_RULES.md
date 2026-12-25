@@ -126,8 +126,9 @@ The host can:
 
 Only the host can use these controls.
 
-The host can advance after a question has ended, either because:
+The host can advance after a question has ended because:
 - Someone answered correctly.
+- All connected players answered incorrectly.
 - The timer expired.
 
 The host does not need to wait for every player to answer.

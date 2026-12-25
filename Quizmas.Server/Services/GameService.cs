@@ -43,7 +43,7 @@ public class GameService(LobbyService lobbies, QuestionService questions, TimePr
                 return (null, EndEarly(lobby, hostDisconnected: true));
             }
             lobbies.Leave(connectionId);
-            return (null, Snapshot(lobby));
+            return (null, CheckRemainingGuesses(lobby));
         }
     }
 
@@ -113,8 +113,18 @@ public class GameService(LobbyService lobbies, QuestionService questions, TimePr
                 return new GameResult(null, CloseRound(lobby));
             }
 
-            return new GameResult(null, Snapshot(lobby));
+            return new GameResult(null, CheckRemainingGuesses(lobby));
         });
+
+    private GameUpdate CheckRemainingGuesses(Lobby lobby)
+    {
+        var round = lobby.Round!;
+        if (round.IsClosed || lobby.Players.Any(p => p.IsConnected && !round.Answered.Contains(p.Id)))
+            return Snapshot(lobby);
+
+        round.NoGuessesLeft = true;
+        return CloseRound(lobby);
+    }
 
     public List<GameUpdate> Tick()
     {

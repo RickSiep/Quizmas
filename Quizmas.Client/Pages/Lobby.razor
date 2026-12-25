@@ -97,7 +97,7 @@ else if (Game.DisconnectReason is not null)
         _starting = false;
     }
 
-    private string InviteUrl(string code) => $"{Navigation.BaseUri}?code={code}";
+    private string InviteUrl(string code) => $"{Navigation.BaseUri}join?code={code}";
 
     private async Task CopyAsync(string code)
     {

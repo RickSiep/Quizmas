@@ -1,5 +1,6 @@
 @page "/"
 @inject GameConnectionService Game
+@inject NavigationManager Navigation
 
 <PageTitle>Quizmas | Holiday trivia</PageTitle>
 
@@ -9,7 +10,7 @@
     <p class="hero-copy">Gather your favorite people, put your thinking hats on, and let the festive fun begin.</p>
     <div class="hero-actions">
         <a class="button button-primary" href="create">Host a game <span aria-hidden="true">→</span></a>
-        <a class="button button-secondary" href="@JoinUrl">Join a game <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href="join">Join a game <span aria-hidden="true">→</span></a>
         @if (Game.Round is not null || _savedGame)
         {
             <a class="button button-secondary" href="game">Rejoin game</a>
@@ -32,11 +33,17 @@
 @code {
     private bool _savedGame;
 
-    protected override async Task OnInitializedAsync() =>
-        _savedGame = await Game.SavedSessionAsync() is not null;
-
     [SupplyParameterFromQuery(Name = "code")]
     public string? Code { get; set; }
 
-    private string JoinUrl => string.IsNullOrWhiteSpace(Code) ? "join" : $"join?code={Uri.EscapeDataString(Code)}";
+    protected override async Task OnParametersSetAsync()
+    {
+        if (!string.IsNullOrWhiteSpace(Code))
+        {
+            Navigation.NavigateTo($"join?code={Uri.EscapeDataString(Code)}", replace: true);
+            return;
+        }
+
+        _savedGame = await Game.SavedSessionAsync() is not null;
+    }
 }

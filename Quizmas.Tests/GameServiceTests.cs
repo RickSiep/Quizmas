@@ -81,6 +81,36 @@ public class GameServiceTests
     }
 
     [Fact]
+    public void AllWrongAnswersAllowImmediateHostAdvanceWithoutAwardingPoints()
+    {
+        Start();
+        Assert.False(Wrong("host", 1).Update!.State!.IsClosed);
+        Assert.NotNull(_games.NextQuestion("host", 1).Error);
+
+        var closed = Wrong("guest", 1).Update!.State!;
+        Assert.Equal(_correctIndex, closed.CorrectAnswerIndex);
+        Assert.Null(closed.WinnerId);
+        Assert.NotNull(_games.NextQuestion("guest", 1).Error);
+        Assert.Null(Next(1).State!.DelayedPlayerId);
+
+        var results = _games.EndGame("host").Update!.Results!;
+        Assert.All(results.Players, p => Assert.Equal((0, 1), (p.Points, p.Incorrect)));
+    }
+
+    [Fact]
+    public void LastUnansweredPlayerDisconnectingClosesRoundOnlyOnce()
+    {
+        Start();
+        Wrong("host", 1);
+        Assert.True(_games.Disconnect("guest").Update!.State!.IsClosed);
+        _time.Advance(30000);
+        Assert.Empty(_games.Tick());
+        var results = _games.EndGame("host").Update!.Results!;
+        Assert.Equal(1, results.Players.Single(p => p.Name == "Holly").Incorrect);
+        Assert.Equal(1, results.Players.Single(p => p.Name == "Noel").Unanswered);
+    }
+
+    [Fact]
     public async Task SimultaneousCorrectAnswersAwardExactlyOnePoint()
     {
         Start();
