@@ -32,9 +32,12 @@ public class GameHubTests
         Assert.NotNull(joined.SessionToken);
         Assert.NotNull(await guest.InvokeAsync<string?>(GameHubContract.StartGame));
         Assert.Null(await host.InvokeAsync<string?>(GameHubContract.StartGame));
-        Assert.Null((await ReadAsync(hostRounds)).CorrectAnswerIndex);
+        var first = await ReadAsync(hostRounds);
+        Assert.Null(first.CorrectAnswerIndex);
+        var question = Enumerable.Range(1, questions.Count).Select(questions.Get)
+            .Single(q => q.Text == first.Question && q.Answers.SequenceEqual(first.Answers));
         Assert.False((await returning.InvokeAsync<LobbyResult>(GameHubContract.ResumeGame, joined.SessionToken)).Success);
-        Assert.Null(await guest.InvokeAsync<string?>(GameHubContract.SubmitAnswer, 1, questions.Get(1).CorrectAnswerIndex));
+        Assert.Null(await guest.InvokeAsync<string?>(GameHubContract.SubmitAnswer, 1, question.CorrectAnswerIndex));
         Assert.Equal(joined.PlayerId, (await ReadAsync(hostRounds)).WinnerId);
         Assert.Null(await host.InvokeAsync<string?>(GameHubContract.NextQuestion, 1));
         Assert.Equal(joined.PlayerId, (await ReadAsync(hostRounds)).DelayedPlayerId);

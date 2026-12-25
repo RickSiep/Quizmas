@@ -16,6 +16,7 @@ public class Lobby
 {
     public required string Code { get; init; }
     public List<Player> Players { get; } = [];
+    public int[] QuestionOrder { get; set; } = [];
     public Round? Round { get; set; }
     public bool CanStart => Round is null && Players.Count >= 2;
     public int Revision { get; set; }

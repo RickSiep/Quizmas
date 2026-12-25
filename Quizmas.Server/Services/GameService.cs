@@ -64,6 +64,8 @@ public class GameService(LobbyService lobbies, QuestionService questions, TimePr
         if (!lobby.CanStart)
             return new GameResult("At least two players are needed to start.");
 
+        lobby.QuestionOrder = Enumerable.Range(1, questions.Count).ToArray();
+        Random.Shared.Shuffle(lobby.QuestionOrder);
         lobby.Round = new Round(1, time.GetTimestamp(), null);
         return new GameResult(null, Snapshot(lobby));
     });
@@ -97,7 +99,7 @@ public class GameService(LobbyService lobbies, QuestionService questions, TimePr
             if (round.PreviousWinnerId == player.Id && DelayLeft(round, remaining) > 0)
                 return new GameResult("Your five-second winner delay is still active.");
 
-            var question = questions.Get(round.Number);
+            var question = questions.Get(lobby.QuestionOrder[round.Number - 1]);
             if (answerIndex < 0 || answerIndex >= question.Answers.Length)
                 return new GameResult("Choose one of the four answers.");
             if (!round.Answered.Add(player.Id))
@@ -214,7 +216,7 @@ public class GameService(LobbyService lobbies, QuestionService questions, TimePr
         if (clockOnly)
             return new GameUpdate(connections, clock, null);
 
-        var question = questions.Get(round.Number);
+        var question = questions.Get(lobby.QuestionOrder[round.Number - 1]);
         var state = new GameDto(++lobby.Revision, clock, question.Text, question.Answers,
             LobbyService.ToDto(lobby).Players, round.Answered.ToArray(), round.PreviousWinnerId,
             round.WinnerId, round.Number < questions.Count, round.IsClosed ? question.CorrectAnswerIndex : null);

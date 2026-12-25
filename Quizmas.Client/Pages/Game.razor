@@ -76,7 +76,9 @@ else if (Session.Round is { } round && Session.PlayerId is Guid playerId)
                         @for (var i = 0; i < round.Answers.Count; i++)
                         {
                             var index = i;
-                            <button class="answer-option @(round.CorrectAnswerIndex == index ? "correct" : null)"
+                            var feedback = round.CorrectAnswerIndex == index ? "correct"
+                                : answered && _selectedIndex == index ? "incorrect" : null;
+                            <button class="answer-option @feedback"
                                     type="button" disabled="@(_busy || round.IsClosed || delayed || answered)"
                                     @onclick="() => SubmitAsync(clock.QuestionNumber, index)">
                                 <span>@((char)('A' + index))</span> @round.Answers[index]
@@ -131,6 +133,7 @@ else if (Session.Round is { } round && Session.PlayerId is Guid playerId)
     private string? _storageWarning;
     private string? _error;
     private int? _questionNumber;
+    private int? _selectedIndex;
 
     protected override async Task OnInitializedAsync()
     {
@@ -183,12 +186,18 @@ else if (Session.Round is { } round && Session.PlayerId is Guid playerId)
         if (_questionNumber != round.Clock.QuestionNumber)
         {
             _questionNumber = round.Clock.QuestionNumber;
+            _selectedIndex = null;
             _error = null;
         }
         StateHasChanged();
     }
 
-    private Task SubmitAsync(int number, int index) => SendAsync(number, () => Session.SubmitAnswerAsync(number, index));
+    private Task SubmitAsync(int number, int index) => SendAsync(number, () =>
+    {
+        _selectedIndex = index;
+        return Session.SubmitAnswerAsync(number, index);
+    });
+
     private Task NextAsync(int number) => SendAsync(number, () => Session.NextQuestionAsync(number));
 
     private async Task SendAsync(int number, Func<Task<string?>> action)

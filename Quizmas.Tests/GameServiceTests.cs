@@ -11,6 +11,7 @@ public class GameServiceTests
     private readonly QuestionService _questions = new(Path.Combine(AppContext.BaseDirectory, "Data", "questions.json"));
     private readonly GameService _games;
     private readonly string _code;
+    private int _correctIndex;
 
     public GameServiceTests()
     {
@@ -21,11 +22,22 @@ public class GameServiceTests
     private GameDto Start()
     {
         Assert.True(_lobbies.JoinLobby("guest", _code, "Noel").Success);
-        return _games.StartGame("host").Update!.State!;
+        return TrackQuestion(_games.StartGame("host").Update!).State!;
+    }
+
+    private GameUpdate Next(int number) => TrackQuestion(_games.NextQuestion("host", number).Update!);
+
+    private GameUpdate TrackQuestion(GameUpdate update)
+    {
+        var state = update.State!;
+        var question = Enumerable.Range(1, _questions.Count).Select(_questions.Get)
+            .Single(q => q.Text == state.Question && q.Answers.SequenceEqual(state.Answers));
+        _correctIndex = question.CorrectAnswerIndex;
+        return update;
     }
 
     private GameResult Correct(string connection, int number) =>
-        _games.SubmitAnswer(connection, number, _questions.Get(number).CorrectAnswerIndex);
+        _games.SubmitAnswer(connection, number, _correctIndex);
 
     [Fact]
     public void StartRequiresHostAndTwoPlayersAndLocksMembership()
@@ -53,7 +65,7 @@ public class GameServiceTests
         Assert.NotNull(_games.SubmitAnswer("guest", 1, 4).Error);
         Assert.NotNull(Correct("guest", 2).Error);
 
-        var wrong = (_questions.Get(1).CorrectAnswerIndex + 1) % 4;
+        var wrong = (_correctIndex + 1) % 4;
         var open = _games.SubmitAnswer("guest", 1, wrong).Update!.State!;
         Assert.False(open.IsClosed);
         Assert.Null(open.CorrectAnswerIndex);
@@ -61,7 +73,7 @@ public class GameServiceTests
         Assert.NotNull(Correct("guest", 1).Error);
 
         var closed = Correct("host", 1).Update!.State!;
-        Assert.Equal(_questions.Get(1).CorrectAnswerIndex, closed.CorrectAnswerIndex);
+        Assert.Equal(_correctIndex, closed.CorrectAnswerIndex);
         Assert.Equal(closed.Players[0].Id, closed.WinnerId);
         Assert.Equal([1, 0], closed.Players.Select(p => p.Points));
         Assert.NotNull(Correct("host", 1).Error);
@@ -99,7 +111,7 @@ public class GameServiceTests
         Assert.Null(Correct("host", 1).Error);
         Assert.NotNull(_games.NextQuestion("guest", 1).Error);
 
-        var second = _games.NextQuestion("host", 1).Update!.State!;
+        var second = Next(1).State!;
         Assert.Equal(first.Players[0].Id, second.DelayedPlayerId);
         Assert.Equal(new ClockDto(2, 30, 5), second.Clock);
         Assert.Empty(second.Answered);
@@ -108,7 +120,7 @@ public class GameServiceTests
         var won = Correct("guest", 2).Update!.State!;
         Assert.Equal([1, 1], won.Players.Select(p => p.Points));
         Assert.NotNull(_games.NextQuestion("host", 1).Error);
-        var third = _games.NextQuestion("host", 2).Update!.State!;
+        var third = Next(2).State!;
         Assert.Equal(first.Players[1].Id, third.DelayedPlayerId);
         Assert.Null(Correct("host", 3).Error);
     }
@@ -118,7 +130,7 @@ public class GameServiceTests
     {
         Start();
         Correct("guest", 1);
-        _games.NextQuestion("host", 1);
+        Next(1);
         _time.Advance(4999);
         Assert.Equal(new ClockDto(2, 26, 1), Assert.Single(_games.Tick()).Clock);
         Assert.NotNull(Correct("guest", 2).Error);
@@ -133,7 +145,7 @@ public class GameServiceTests
     {
         Start();
         Correct("host", 1);
-        _games.NextQuestion("host", 1);
+        Next(1);
         _time.Advance(5000);
         Assert.Equal(new ClockDto(2, 25, 0), Assert.Single(_games.Tick()).Clock);
         _time.Advance(25000);
@@ -145,7 +157,7 @@ public class GameServiceTests
         _time.Advance(60000);
         Assert.Empty(_games.Tick());
         Assert.NotNull(Correct("guest", 2).Error);
-        var third = _games.NextQuestion("host", 2).Update!.State!;
+        var third = Next(2).State!;
         Assert.Null(third.DelayedPlayerId);
         Assert.Null(Correct("host", 3).Error);
     }
@@ -172,7 +184,7 @@ public class GameServiceTests
         Start();
         Correct("guest", 1);
         _games.Disconnect("guest");
-        var next = _games.NextQuestion("host", 1).Update!;
+        var next = Next(1);
         Assert.Equal("host", Assert.Single(next.Connections));
         Assert.False(next.State!.Players[1].IsConnected);
         Assert.Equal(1, next.State.Players[1].Points);
@@ -193,9 +205,9 @@ public class GameServiceTests
         Assert.NotNull(_games.EndGame("guest").Error);
         Assert.Null(Wrong("guest", 1).Error);
         Correct("host", 1);
-        _games.NextQuestion("host", 1);
+        Next(1);
         Correct("guest", 2);
-        _games.NextQuestion("host", 2);
+        Next(2);
         Assert.Null(Wrong("host", 3).Error);
 
         var results = _games.EndGame("host").Update!.Results!;
@@ -232,13 +244,16 @@ public class GameServiceTests
     [InlineData(false)]
     public void LastQuestionFinishesOnceOnWinOrTimeout(bool win)
     {
-        Start();
+        var seen = new List<string> { Start().Question };
         for (var number = 1; number < _questions.Count; number++)
         {
             _time.Advance(30000);
             Assert.Single(_games.Tick());
-            Assert.Null(_games.NextQuestion("host", number).Error);
+            seen.Add(Next(number).State!.Question);
         }
+        var original = Enumerable.Range(1, _questions.Count).Select(n => _questions.Get(n).Text).ToArray();
+        Assert.Equal(original.Order(), seen.Order());
+        Assert.NotEqual(original, seen.ToArray());
         Wrong("guest", _questions.Count);
         if (!win) _time.Advance(30000);
         var final = win ? Correct("host", _questions.Count).Update! : Assert.Single(_games.Tick());
@@ -250,7 +265,7 @@ public class GameServiceTests
     }
 
     private GameResult Wrong(string connection, int number) =>
-        _games.SubmitAnswer(connection, number, (_questions.Get(number).CorrectAnswerIndex + 1) % 4);
+        _games.SubmitAnswer(connection, number, (_correctIndex + 1) % 4);
 
     private sealed class TestClock : TimeProvider
     {

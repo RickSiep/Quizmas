@@ -108,6 +108,8 @@ input::placeholder { color: #a4aea6; }
 .answer-option:enabled { cursor: pointer; }
 .answer-option:enabled:hover, .answer-option.correct { background: #e7f0e4; border-color: #47735a; }
 .answer-option.correct span { color: white; background: #174e3c; }
+.answer-option.incorrect { background: #fce8e8; border-color: #b53838; color: #922828; }
+.answer-option.incorrect span { color: white; background: #a32c2c; }
 .question-delayed { filter: blur(9px); pointer-events: none; user-select: none; }
 .round-feedback { margin-bottom: 16px; color: #47735a; font-size: 14px; }
 .round-answer { margin: 20px 0 0; }
