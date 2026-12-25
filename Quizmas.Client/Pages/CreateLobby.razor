@@ -1,0 +1,46 @@
+@page "/create"
+@inject GameConnectionService Game
+@inject NavigationManager Navigation
+
+<PageTitle>Host a game | Quizmas</PageTitle>
+
+<div class="narrow-page">
+    <a class="back-link" href="">← Back to home</a>
+    <form class="card form-card" @onsubmit="CreateAsync">
+        <span class="icon-badge" aria-hidden="true">✦</span>
+        <p class="eyebrow">LET'S GET FESTIVE</p>
+        <h1>Host a game</h1>
+        <p>First things first: what should everyone call you?</p>
+        <label for="host-name">Your name</label>
+        <input id="host-name" type="text" placeholder="e.g. Holly" maxlength="@GameHubContract.MaxPlayerNameLength" autocomplete="nickname" @bind="_name" @bind:event="oninput" disabled="@_busy" />
+        @if (_error is not null)
+        {
+            <p class="form-error" role="alert">@_error</p>
+        }
+        <button class="button button-primary button-full" type="submit" disabled="@_busy">@(_busy ? "Creating lobby…" : "Create lobby") <span aria-hidden="true">→</span></button>
+        @if (_busy)
+        {
+            <p class="form-hint">Connecting to the server. This can take a moment if it was asleep.</p>
+        }
+    </form>
+    <p class="below-card">Have a code instead? <a href="join">Join a game</a></p>
+</div>
+
+@code {
+    private string _name = "";
+    private string? _error;
+    private bool _busy;
+
+    private async Task CreateAsync()
+    {
+        if (_busy) return;
+        _busy = true;
+        _error = null;
+
+        _error = await Game.CreateLobbyAsync(_name);
+        _busy = false;
+
+        if (_error is null)
+            Navigation.NavigateTo("lobby");
+    }
+}

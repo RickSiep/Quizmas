@@ -1,0 +1,123 @@
+@page "/lobby"
+@implements IDisposable
+@inject GameConnectionService Game
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+
+<PageTitle>Lobby | Quizmas</PageTitle>
+
+@if (Game.Lobby is { } lobby)
+{
+    <div class="page-wrap">
+        <button class="back-link link-button" type="button" @onclick="LeaveAsync">← Leave lobby</button>
+        <div class="page-heading">
+            <div><p class="eyebrow">LOBBY</p><h1>Gather your crew</h1><p>Share the code and wait for everyone to join.</p></div>
+            <span class="status-pill"><span aria-hidden="true">●</span> Waiting for players</span>
+        </div>
+        <div class="lobby-grid">
+            <section class="card invite-card" aria-labelledby="invite-title">
+                <p class="eyebrow">YOUR LOBBY CODE</p>
+                <h2 class="lobby-code" id="invite-title">@lobby.Code</h2>
+                <p>Friends can enter this code to join your game.</p>
+                <div class="invite-example"><span>Invitation link</span><strong>@InviteUrl(lobby.Code)</strong></div>
+                <button class="button button-secondary button-full copy-button" type="button" @onclick="() => CopyAsync(lobby.Code)">@(_copied ? "Copied!" : "Copy invitation link")</button>
+            </section>
+            <section class="card players-card" aria-labelledby="players-title">
+                <div class="card-heading"><div><p class="eyebrow">THE GUEST LIST</p><h2 id="players-title">Players</h2></div><span class="count-pill">@lobby.Players.Count @(lobby.Players.Count == 1 ? "player" : "players")</span></div>
+                <PlayerList Players="lobby.Players" CurrentPlayerId="Game.PlayerId" />
+                @if (Game.IsHost)
+                {
+                    <button class="button button-primary button-full" type="button" @onclick="StartAsync" disabled="@(_starting || !lobby.CanStart)">Start game <span aria-hidden="true">→</span></button>
+                    @if (!lobby.CanStart)
+                    {
+                        <p class="form-hint">At least two players are needed to start.</p>
+                    }
+                    @if (_error is not null)
+                    {
+                        <p class="form-error" role="alert">@_error</p>
+                    }
+                }
+                else
+                {
+                    <p class="form-hint">Waiting for the host to start the game.</p>
+                }
+            </section>
+        </div>
+    </div>
+}
+else if (Game.DisconnectReason is not null)
+{
+    <div class="narrow-page">
+        <div class="card form-card">
+            <span class="icon-badge" aria-hidden="true">✦</span>
+            <p class="eyebrow">DISCONNECTED</p>
+            <h1>See you next time</h1>
+            <p>@Game.DisconnectReason</p>
+            @if (_canResume)
+            {
+                <a class="button button-secondary button-full" href="game">Rejoin game</a>
+            }
+            <a class="button button-primary button-full" href="" @onclick="Game.LeaveAsync">Back to home <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+}
+
+@code {
+    private bool _copied;
+    private bool _canResume;
+    private bool _starting;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Game.Changed += OnGameChanged;
+        if (Game.Results is not null)
+            Navigation.NavigateTo("results", replace: true);
+        else if (Game.Round is not null)
+            Navigation.NavigateTo("game", replace: true);
+        else if (!Game.IsInLobby && Game.DisconnectReason is null)
+            Navigation.NavigateTo("", replace: true);
+        else if (Game.DisconnectReason is not null)
+            _canResume = await Game.SavedSessionAsync() is not null;
+    }
+
+    private void OnGameChanged() => _ = InvokeAsync(() =>
+    {
+        if (Game.Round is not null)
+            Navigation.NavigateTo("game", replace: true);
+        else
+            StateHasChanged();
+    });
+
+    private async Task StartAsync()
+    {
+        if (_starting) return;
+        _starting = true;
+        _error = await Game.StartGameAsync();
+        _starting = false;
+    }
+
+    private string InviteUrl(string code) => $"{Navigation.BaseUri}?code={code}";
+
+    private async Task CopyAsync(string code)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", InviteUrl(code));
+            _copied = true;
+        }
+        catch (JSException)
+        {
+            // Clipboard access can be blocked by the browser; the link is still shown for manual copying.
+            _copied = false;
+        }
+    }
+
+    private async Task LeaveAsync()
+    {
+        await Game.LeaveAsync();
+        Navigation.NavigateTo("");
+    }
+
+    public void Dispose() => Game.Changed -= OnGameChanged;
+}

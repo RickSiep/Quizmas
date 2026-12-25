@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "question": "What is the capital of Australia?",
+    "answers": ["Sydney", "Canberra", "Melbourne", "Perth"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 2,
+    "question": "How many sides does a typical snow crystal have?",
+    "answers": ["Four", "Five", "Six", "Eight"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 3,
+    "question": "Which planet takes the shortest time to orbit the Sun?",
+    "answers": ["Mercury", "Venus", "Earth", "Mars"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 4,
+    "question": "Which instrument has 88 keys in its standard modern form?",
+    "answers": ["Violin", "Trumpet", "Clarinet", "Piano"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 5,
+    "question": "What is the largest ocean on Earth?",
+    "answers": ["Indian", "Pacific", "Atlantic", "Arctic"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 6,
+    "question": "In which country did the poinsettia plant originate?",
+    "answers": ["Mexico", "Italy", "Japan", "Canada"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 7,
+    "question": "Which chemical element has the symbol Au?",
+    "answers": ["Aluminium", "Silver", "Gold", "Argon"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 8,
+    "question": "Which animal is also known as a caribou in North America?",
+    "answers": ["Moose", "Bison", "Musk ox", "Reindeer"],
+    "correctAnswerIndex": 3
+  }
+]

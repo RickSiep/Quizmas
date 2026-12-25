@@ -1,0 +1,36 @@
+<ul class="player-list">
+    @for (var i = 0; i < Players.Count; i++)
+    {
+        var player = Players[i];
+        <li>
+            <span class="avatar @AvatarClass(i)" aria-hidden="true">@Initial(player.Name)</span>
+            <span class="player-name">
+                @player.Name
+                @if (player.IsHost) { <small>HOST</small> }
+                @if (player.Id == CurrentPlayerId) { <small>YOU</small> }
+                @if (!player.IsConnected) { <small>OFFLINE</small> }
+            </span>
+            @if (ShowScores)
+            {
+                <strong>@player.Points @(player.Points == 1 ? "pt" : "pts")</strong>
+            }
+        </li>
+    }
+</ul>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<PlayerDto> Players { get; set; } = [];
+
+    [Parameter]
+    public Guid? CurrentPlayerId { get; set; }
+
+    [Parameter]
+    public bool ShowScores { get; set; }
+
+    private static readonly string[] AvatarClasses = ["avatar-red", "avatar-green", "avatar-gold"];
+
+    private static string AvatarClass(int index) => AvatarClasses[index % AvatarClasses.Length];
+
+    private static string Initial(string name) => name.Length > 0 ? char.ToUpperInvariant(name[0]).ToString() : "?";
+}

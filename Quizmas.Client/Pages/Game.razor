@@ -1,0 +1,207 @@
+@page "/game"
+@implements IDisposable
+@inject GameConnectionService Session
+@inject NavigationManager Navigation
+
+<PageTitle>Game | Quizmas</PageTitle>
+
+@if (_restoring)
+{
+    <p class="loading-screen" role="status">Rejoining your game...</p>
+}
+else if (_resumeError is not null)
+{
+    <div class="narrow-page">
+        <div class="card form-card">
+            <h1>Couldn't rejoin</h1>
+            <p role="alert">@_resumeError</p>
+            <button class="button button-primary button-full" @onclick="RestoreAsync">Try again</button>
+            <button class="button button-secondary button-full" @onclick="ForgetAsync">Forget game and go home</button>
+        </div>
+    </div>
+}
+else if (Session.Round is { } round && Session.PlayerId is Guid playerId)
+{
+    var clock = round.Clock;
+    var delayed = round.DelayedPlayerId == playerId && clock.DelaySecondsLeft > 0;
+    var answered = round.Answered.Contains(playerId);
+    <div class="page-wrap">
+        @if (!Session.IsHost)
+        {
+            <button class="back-link link-button" type="button" @onclick="LeaveAsync">← Leave game</button>
+        }
+        @if (_storageWarning is not null)
+        {
+            <p role="alert">@_storageWarning</p>
+        }
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">LOBBY @Session.Lobby?.Code</p>
+                <h1>Time to get quizzical</h1>
+                <p>First correct answer wins the point.</p>
+            </div>
+            <span class="status-pill">@(round.IsClosed ? "Question closed" : "Question open")</span>
+        </div>
+        <div class="game-grid">
+            <section class="card question-card" aria-label="Current question">
+                <div class="question-top">
+                    <span class="round-label">QUESTION @clock.QuestionNumber.ToString("00")</span>
+                    <span class="timer" role="timer" aria-label="@($"{clock.SecondsLeft} seconds left")">00:@clock.SecondsLeft.ToString("00")</span>
+                </div>
+                <div class="round-feedback" role="status">
+                    @if (round.WinnerId is Guid winnerId)
+                    {
+                        <strong>@round.Players.Single(p => p.Id == winnerId).Name won the point!</strong>
+                    }
+                    else if (round.IsClosed)
+                    {
+                        <strong>Time's up! No point this round.</strong>
+                    }
+                    else if (delayed)
+                    {
+                        <strong>You won the last round! Your question unlocks in @(clock.DelaySecondsLeft)s.</strong>
+                    }
+                    else if (answered)
+                    {
+                        <strong>Not quite! Wait for the next question.</strong>
+                    }
+                    else
+                    {
+                        <span>Pick your answer. You get one guess!</span>
+                    }
+                </div>
+                <div class="@(delayed ? "question-delayed" : null)" aria-hidden="@(delayed ? "true" : null)">
+                    <h2 id="question-title">@round.Question</h2>
+                    <div class="answer-grid">
+                        @for (var i = 0; i < round.Answers.Count; i++)
+                        {
+                            var index = i;
+                            <button class="answer-option @(round.CorrectAnswerIndex == index ? "correct" : null)"
+                                    type="button" disabled="@(_busy || round.IsClosed || delayed || answered)"
+                                    @onclick="() => SubmitAsync(clock.QuestionNumber, index)">
+                                <span>@((char)('A' + index))</span> @round.Answers[index]
+                            </button>
+                        }
+                    </div>
+                </div>
+                @if (round.CorrectAnswerIndex is int correct)
+                {
+                    <p class="round-answer">Correct answer: <strong>@round.Answers[correct]</strong></p>
+                }
+                @if (_error is not null)
+                {
+                    <p class="form-error" role="alert">@_error</p>
+                }
+            </section>
+            <aside class="card scoreboard" aria-labelledby="scores-title">
+                <p class="eyebrow">A LITTLE COMPETITION</p>
+                <h2 id="scores-title">Scoreboard</h2>
+                <PlayerList Players="round.Players" CurrentPlayerId="playerId" ShowScores="true" />
+                @if (Session.IsHost)
+                {
+                    <div class="host-controls">
+                        <p class="eyebrow">HOST CONTROLS</p>
+                        @if (round.HasNextQuestion)
+                        {
+                            <button class="button button-secondary button-full" type="button" disabled="@(_busy || !round.IsClosed)"
+                                    @onclick="() => NextAsync(clock.QuestionNumber)">Next question</button>
+                        }
+                        <button class="button button-primary button-full" type="button" disabled="@_busy"
+                                @onclick="() => SendAsync(clock.QuestionNumber, Session.EndGameAsync)">End game</button>
+                        @if (!round.IsClosed)
+                        {
+                            <p class="form-hint">Ending now excludes this unfinished question.</p>
+                        }
+                    </div>
+                }
+                else if (round.IsClosed)
+                {
+                    <p class="form-hint">Waiting for the host to advance.</p>
+                }
+            </aside>
+        </div>
+    </div>
+}
+
+@code {
+    private bool _busy;
+    private bool _restoring;
+    private string? _resumeError;
+    private string? _savedToken;
+    private string? _storageWarning;
+    private string? _error;
+    private int? _questionNumber;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Session.Changed += OnChanged;
+        if (Session.Round is null && !Session.IsInLobby && Session.Results is null)
+        {
+            _savedToken = await Session.SavedSessionAsync();
+            if (_savedToken is not null)
+            {
+                await RestoreAsync();
+                return;
+            }
+        }
+        if (Session.Round is not null)
+            _storageWarning = await Session.SaveSessionAsync();
+        Refresh();
+    }
+
+    private async Task RestoreAsync()
+    {
+        _restoring = true;
+        _resumeError = await Session.ResumeAsync(_savedToken!);
+        _restoring = false;
+        Refresh();
+    }
+
+    private async Task ForgetAsync()
+    {
+        await Session.ForgetSessionAsync(_savedToken!);
+        Navigation.NavigateTo("", replace: true);
+    }
+
+    private void OnChanged() => _ = InvokeAsync(Refresh);
+
+    private void Refresh()
+    {
+        if (_restoring || _resumeError is not null)
+            return;
+        if (Session.Results is not null)
+        {
+            Navigation.NavigateTo("results", replace: true);
+            return;
+        }
+        if (Session.Round is not { } round)
+        {
+            Navigation.NavigateTo(Session.IsInLobby || Session.DisconnectReason is not null ? "lobby" : "", replace: true);
+            return;
+        }
+
+        if (_questionNumber != round.Clock.QuestionNumber)
+        {
+            _questionNumber = round.Clock.QuestionNumber;
+            _error = null;
+        }
+        StateHasChanged();
+    }
+
+    private Task SubmitAsync(int number, int index) => SendAsync(number, () => Session.SubmitAnswerAsync(number, index));
+    private Task NextAsync(int number) => SendAsync(number, () => Session.NextQuestionAsync(number));
+
+    private async Task SendAsync(int number, Func<Task<string?>> action)
+    {
+        if (_busy) return;
+        _busy = true;
+        var error = await action();
+        if (_questionNumber == number)
+            _error = error;
+        _busy = false;
+    }
+
+    private Task LeaveAsync() => Session.LeaveAsync();
+
+    public void Dispose() => Session.Changed -= OnChanged;
+}

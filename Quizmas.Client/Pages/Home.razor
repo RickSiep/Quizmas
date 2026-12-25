@@ -1,0 +1,42 @@
+@page "/"
+@inject GameConnectionService Game
+
+<PageTitle>Quizmas | Holiday trivia</PageTitle>
+
+<section class="hero">
+    <div class="eyebrow"><span aria-hidden="true">✦</span> THE MOST WONDERFUL QUIZ OF THE YEAR</div>
+    <h1>Good friends.<br /><em>Great questions.</em></h1>
+    <p class="hero-copy">Gather your favorite people, put your thinking hats on, and let the festive fun begin.</p>
+    <div class="hero-actions">
+        <a class="button button-primary" href="create">Host a game <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href="@JoinUrl">Join a game <span aria-hidden="true">→</span></a>
+        @if (Game.Round is not null || _savedGame)
+        {
+            <a class="button button-secondary" href="game">Rejoin game</a>
+        }
+    </div>
+</section>
+
+<section class="how-it-works" aria-labelledby="how-title">
+    <div class="section-heading">
+        <div><p class="eyebrow">SIMPLE AS SNOW</p><h2 id="how-title">A little friendly competition</h2></div>
+        <p>All you need is your crew and a little holiday spirit.</p>
+    </div>
+    <div class="steps-grid">
+        <div class="step"><span class="step-number">01</span><h3>Gather your people</h3><p>Host a lobby and share its four-digit code with friends.</p></div>
+        <div class="step"><span class="step-number">02</span><h3>Think fast</h3><p>Everyone gets one shot. The first correct answer takes the point.</p></div>
+        <div class="step"><span class="step-number">03</span><h3>Celebrate together</h3><p>Play at your own pace and see who tops the leaderboard.</p></div>
+    </div>
+</section>
+
+@code {
+    private bool _savedGame;
+
+    protected override async Task OnInitializedAsync() =>
+        _savedGame = await Game.SavedSessionAsync() is not null;
+
+    [SupplyParameterFromQuery(Name = "code")]
+    public string? Code { get; set; }
+
+    private string JoinUrl => string.IsNullOrWhiteSpace(Code) ? "join" : $"join?code={Uri.EscapeDataString(Code)}";
+}

@@ -1,0 +1,8 @@
+*
+!Quizmas.Server/
+!Quizmas.Shared/
+**/bin/
+**/obj/
+**/.env*
+**/*.user
+**/appsettings.Development.json

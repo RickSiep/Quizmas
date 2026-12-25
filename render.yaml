@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: quizmas-server
+    runtime: docker
+    plan: free
+    dockerContext: .
+    dockerfilePath: ./Quizmas.Server/Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: AllowedOrigins__0
+        sync: false
+    buildFilter:
+      paths:
+        - Quizmas.Server/**
+        - Quizmas.Shared/**
+        - .dockerignore
+
+  - type: web
+    name: quizmas-client
+    runtime: static
+    buildCommand: bash Quizmas.Client/build-render.sh
+    staticPublishPath: ./artifacts/client/wwwroot
+    envVars:
+      - key: BACKEND_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    buildFilter:
+      paths:
+        - Quizmas.Client/**
+        - Quizmas.Shared/**

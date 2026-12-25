@@ -1,0 +1,61 @@
+@page "/results"
+@inject GameConnectionService Game
+@inject NavigationManager Navigation
+
+<PageTitle>Results | Quizmas</PageTitle>
+
+@if (Game.Results is { } results)
+{
+    <div class="page-wrap results-page">
+        <div class="results-heading">
+            <span class="icon-badge" aria-hidden="true">✦</span>
+            <p class="eyebrow">FINAL RESULTS</p>
+            <h1>That's a wrap!</h1>
+            @if (results.HostDisconnected)
+            {
+                <p>The host disconnected, so the game ended.</p>
+            }
+            <p>@results.CompletedQuestions @(results.CompletedQuestions == 1 ? "question counted" : "questions counted"). Unfinished rounds are excluded.</p>
+        </div>
+        <section class="card results-card" aria-labelledby="results-title">
+            <h2 id="results-title">Leaderboard</h2>
+            @foreach (var player in results.Players)
+            {
+                <div class="result-row">
+                    <span class="rank">@(player.IsTied ? "Tied " : "")#@player.Rank</span>
+                    <div class="result-player">
+                        <strong>
+                            @player.Name
+                            @if (player.Id == Game.PlayerId) { <small>(you)</small> }
+                            @if (player.MostCorrect) { <span class="winner-label">Most correct</span> }
+                        </strong>
+                        <span>@player.Correct correct · @player.Incorrect incorrect · @player.Unanswered unanswered</span>
+                        <span>@player.CorrectPercentage.ToString("0.#")% correct</span>
+                    </div>
+                    <div class="result-points">
+                        <strong>@player.Points</strong>
+                        <span>@(player.Points == 1 ? "POINT" : "POINTS")</span>
+                    </div>
+                </div>
+            }
+            <p class="form-hint">Accuracy is based on questions answered. Unanswered questions don't lower it.</p>
+        </section>
+        <div class="results-action">
+            <button class="button button-primary" @onclick="GoHomeAsync">Back to home <span aria-hidden="true">→</span></button>
+        </div>
+    </div>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        if (Game.Results is null)
+            Navigation.NavigateTo(Game.IsInLobby ? "lobby" : "", replace: true);
+    }
+
+    private async Task GoHomeAsync()
+    {
+        await Game.LeaveAsync();
+        Navigation.NavigateTo("", replace: true);
+    }
+}

@@ -1,0 +1,18 @@
+﻿@implements IDisposable
+@inject GameConnectionService Session
+@inject NavigationManager Navigation
+
+<Router AppAssembly="@typeof(App).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)"/>
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+</Router>
+
+@code {
+    protected override void OnInitialized() => Session.GameEnded += ShowResults;
+
+    private void ShowResults() => _ = InvokeAsync(() => Navigation.NavigateTo("results", replace: true));
+
+    public void Dispose() => Session.GameEnded -= ShowResults;
+}
