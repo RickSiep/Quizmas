@@ -1,50 +1,302 @@
 [
   {
     "id": 1,
-    "question": "What is the capital of Australia?",
+    "question": "Wat is de hoofdstad van Australië?",
     "answers": ["Sydney", "Canberra", "Melbourne", "Perth"],
     "correctAnswerIndex": 1
   },
   {
     "id": 2,
-    "question": "How many sides does a typical snow crystal have?",
-    "answers": ["Four", "Five", "Six", "Eight"],
-    "correctAnswerIndex": 2
+    "question": "Wie las in De Fabeltjeskrant het nieuws uit het Grote Dierenbos voor?",
+    "answers": ["Juffrouw Ooievaar", "Borb de Wolf", "Lowieke de Vos", "Meneer de Uil"],
+    "correctAnswerIndex": 3
   },
   {
     "id": 3,
-    "question": "Which planet takes the shortest time to orbit the Sun?",
-    "answers": ["Mercury", "Venus", "Earth", "Mars"],
+    "question": "Met welk nummer deed Joost Klein in 2024 mee aan het Eurovisie Songfestival?",
+    "answers": ["Europapa", "Friesenjung", "Luchtballon", "Droom Groot"],
     "correctAnswerIndex": 0
   },
   {
     "id": 4,
-    "question": "Which instrument has 88 keys in its standard modern form?",
-    "answers": ["Violin", "Trumpet", "Clarinet", "Piano"],
-    "correctAnswerIndex": 3
+    "question": "Welk muziekinstrument heeft in de standaarduitvoering 88 toetsen?",
+    "answers": ["Accordeon", "Kerkorgel", "Piano", "Klavecimbel"],
+    "correctAnswerIndex": 2
   },
   {
     "id": 5,
-    "question": "What is the largest ocean on Earth?",
-    "answers": ["Indian", "Pacific", "Atlantic", "Arctic"],
+    "question": "Naar welke villawijk verhuist de familie Flodder in de eerste film?",
+    "answers": ["Gooilust", "Zonnedael", "Duinzicht", "Rozendael"],
     "correctAnswerIndex": 1
   },
   {
     "id": 6,
-    "question": "In which country did the poinsettia plant originate?",
-    "answers": ["Mexico", "Italy", "Japan", "Canada"],
-    "correctAnswerIndex": 0
+    "question": "Hoeveel armen heeft een typisch stervormig sneeuwkristal?",
+    "answers": ["Drie", "Vier", "Vijf", "Zes"],
+    "correctAnswerIndex": 3
   },
   {
     "id": 7,
-    "question": "Which chemical element has the symbol Au?",
-    "answers": ["Aluminium", "Silver", "Gold", "Argon"],
+    "question": "Welke acteur speelt Ferry Bouman in de serie Undercover?",
+    "answers": ["Barry Atsma", "Fedja van Huêt", "Frank Lammers", "Marwan Kenzari"],
     "correctAnswerIndex": 2
   },
   {
     "id": 8,
-    "question": "Which animal is also known as a caribou in North America?",
-    "answers": ["Moose", "Bison", "Musk ox", "Reindeer"],
+    "question": "Welke Nederlandse band scoorde in de jaren zeventig een internationale hit met Radar Love?",
+    "answers": ["Golden Earring", "Shocking Blue", "Bolland & Bolland", "Focus"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 9,
+    "question": "In welk land ligt de Algarve?",
+    "answers": ["Spanje", "Italië", "Portugal", "Griekenland"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 10,
+    "question": "In welk tv-programma krijgen kandidaten na een test een groen of rood scherm te zien?",
+    "answers": ["Expeditie Robinson", "De Verraders", "Het Jachtseizoen", "Wie is de Mol?"],
     "correctAnswerIndex": 3
+  },
+  {
+    "id": 11,
+    "question": "Wie won in 1997 de Elfstedentocht bij de mannen?",
+    "answers": ["Henk Angenent", "Evert van Benthem", "Erik Hulzebosch", "Piet Kleine"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 12,
+    "question": "Welk scheikundig element heeft het symbool Au?",
+    "answers": ["Zilver", "Goud", "Aluminium", "Argon"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 13,
+    "question": "Onder welke naam werd Nikkie de Jager wereldwijd bekend met haar make-upvideo's op YouTube?",
+    "answers": ["Beautygloss", "D is for Dazzle", "NikkieTutorials", "MissLipgloss"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 14,
+    "question": "Hoe heet het leeuwtje dat jarenlang tussen de reclamespotjes van de Ster verscheen?",
+    "answers": ["Simba", "Leo", "Loe de Leeuw", "Loeki"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 15,
+    "question": "Welke oceaan is qua oppervlakte de grootste ter wereld?",
+    "answers": ["Indische Oceaan", "Stille Oceaan", "Atlantische Oceaan", "Noordelijke IJszee"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 16,
+    "question": "Wie maakte voor Ajax het winnende doelpunt in de Champions League-finale van 1995?",
+    "answers": ["Patrick Kluivert", "Jari Litmanen", "Marc Overmars", "Frank Rijkaard"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 17,
+    "question": "In welke fictieve plaats speelt Goede Tijden, Slechte Tijden zich af?",
+    "answers": ["Scharendam", "Oudekerk", "Meerdijk", "Dinkeloord"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 18,
+    "question": "Met welk lied won Duncan Laurence in 2019 het Eurovisie Songfestival?",
+    "answers": ["Calm After the Storm", "Arcade", "Birds", "De diepte"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 19,
+    "question": "Welk dier wordt in Noord-Amerika ook wel een kariboe genoemd?",
+    "answers": ["Rendier", "Eland", "Bizon", "Muskusos"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 20,
+    "question": "Wie regisseerde de Nederlandse film Soldaat van Oranje uit 1977?",
+    "answers": ["Dick Maas", "Bert Haanstra", "Fons Rademakers", "Paul Verhoeven"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 21,
+    "question": "Over welke rivier loopt de Sint Servaasbrug in Maastricht?",
+    "answers": ["Rijn", "Waal", "IJssel", "Maas"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 22,
+    "question": "Welke juf uit De Luizenmoeder begroette haar klas zingend bij de deur?",
+    "answers": ["Juf Helma", "Juf Jos", "Juf Ank", "Juf Roos"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 23,
+    "question": "Welk popduo bracht in 1984 het kerstnummer Last Christmas uit?",
+    "answers": ["Wham!", "Pet Shop Boys", "Tears for Fears", "Eurythmics"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 24,
+    "question": "In welk museum hangt De Nachtwacht van Rembrandt?",
+    "answers": ["Mauritshuis", "Rijksmuseum", "Van Gogh Museum", "Kunstmuseum Den Haag"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 25,
+    "question": "Op welke streamingdienst ging de Nederlandse misdaadserie Mocro Maffia in 2018 in première?",
+    "answers": ["Netflix", "NPO Start", "Prime Video", "Videoland"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 26,
+    "question": "Welke planeet doet het kortst over een rondje om de zon?",
+    "answers": ["Mercurius", "Venus", "Aarde", "Mars"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 27,
+    "question": "Wie presenteerde in de jaren tachtig samen met Sandra Reemer het tv-programma Wedden, dat..?",
+    "answers": ["Willem Ruis", "Jos Brink", "Ron Brandsteder", "André van Duin"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 28,
+    "question": "Welke peulvrucht is het hoofdingrediënt van traditionele hummus?",
+    "answers": ["Linze", "Tuinboon", "Kikkererwt", "Sojaboon"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 29,
+    "question": "Welke Nederlandse zanger scoorde hits met Amsterdam en Automatisch?",
+    "answers": ["Antoon", "Snelle", "Nielson", "FLEMMING"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 30,
+    "question": "In welk jaar viel de Berlijnse Muur?",
+    "answers": ["1989", "1987", "1991", "1993"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 31,
+    "question": "Hoe heet de pratende auto van Michael Knight in de tv-serie Knight Rider?",
+    "answers": ["HAL", "KITT", "Herbie", "Bumblebee"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 32,
+    "question": "Bij welke Grand Prix werd Max Verstappen in 2021 voor het eerst wereldkampioen Formule 1?",
+    "answers": ["Monaco", "Nederland", "Brazilië", "Abu Dhabi"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 33,
+    "question": "In welk van deze landen groeit de kerstster van nature in het wild?",
+    "answers": ["Italië", "Japan", "Mexico", "Canada"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 34,
+    "question": "Welke twee broers maken samen de Nederlandse podcast BROERS?",
+    "answers": ["Sam en Rijk Hofman", "Tim en Tom Coronel", "Lucas en Arthur Jussen", "Frank en Ronald de Boer"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 35,
+    "question": "Welk stripduo reist door de tijd met de teletijdmachine van professor Barabas?",
+    "answers": ["Asterix en Obelix", "Suske en Wiske", "Sjors en Sjimmie", "Jommeke en Filiberke"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 36,
+    "question": "Op welk Nederlands Waddeneiland ligt de badplaats De Koog?",
+    "answers": ["Ameland", "Terschelling", "Texel", "Vlieland"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 37,
+    "question": "Welke band had in de jaren tachtig hits met Doris Day en De bom?",
+    "answers": ["Doe Maar", "Het Goede Doel", "Toontje Lager", "De Dijk"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 38,
+    "question": "Waar in je lichaam zit het kleinste botje, de stijgbeugel?",
+    "answers": ["In je voet", "In je pols", "In je neus", "In je oor"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 39,
+    "question": "In welk fictief Amerikaans stadje begint het verhaal van de Netflix-serie Stranger Things?",
+    "answers": ["Riverdale", "Hawkins", "Springfield", "Twin Peaks"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 40,
+    "question": "Welke kleur bal moest je bij het klassieke Lingo vooral niet trekken als je aan de beurt wilde blijven?",
+    "answers": ["Groen", "Blauw", "Rood", "Geel"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 41,
+    "question": "Welke noten worden traditioneel fijngemalen om marsepein te maken?",
+    "answers": ["Amandelen", "Hazelnoten", "Walnoten", "Cashewnoten"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 42,
+    "question": "Welk komisch duo speelde de Haagse typetjes Jacobse en Van Es?",
+    "answers": ["Van der Laan en Woe", "Peppi en Kokki", "De Mounties", "Van Kooten en De Bie"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 43,
+    "question": "In welke sport won Suzanne Schulting in 2018 olympisch goud op de 1000 meter?",
+    "answers": ["Langebaanschaatsen", "Langlaufen", "Shorttrack", "Baanwielrennen"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 44,
+    "question": "Wie schilderde Meisje met de parel?",
+    "answers": ["Frans Hals", "Johannes Vermeer", "Jan Steen", "Rembrandt van Rijn"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 45,
+    "question": "Welke Nederlandse zangeres bracht in 2024 het nummer Stukje van mij uit?",
+    "answers": ["S10", "MEAU", "Maan", "Davina Michelle"],
+    "correctAnswerIndex": 1
+  },
+  {
+    "id": 46,
+    "question": "Welke provincie werd op 1 januari 1986 de twaalfde provincie van Nederland?",
+    "answers": ["Flevoland", "Drenthe", "Zeeland", "Limburg"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 47,
+    "question": "Hoe heet het robotje dat Bassie en Adriaan op hun avonturen vergezelt?",
+    "answers": ["B100", "Samson", "Bobo", "Robin"],
+    "correctAnswerIndex": 3
+  },
+  {
+    "id": 48,
+    "question": "Hoeveel harten heeft een octopus?",
+    "answers": ["Eén", "Twee", "Drie", "Acht"],
+    "correctAnswerIndex": 2
+  },
+  {
+    "id": 49,
+    "question": "Wie was de eerste rechter in het tv-programma De Rijdende Rechter?",
+    "answers": ["Frank Visser", "John Reid", "Bram Moszkowicz", "Peter R. de Vries"],
+    "correctAnswerIndex": 0
+  },
+  {
+    "id": 50,
+    "question": "Op welke radiozender hoor je tussen kerst en oud en nieuw de Top 2000?",
+    "answers": ["NPO Radio 1", "NPO Radio 2", "Radio 538", "Qmusic"],
+    "correctAnswerIndex": 1
   }
 ]
